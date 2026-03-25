@@ -50,7 +50,7 @@ module Pr01_2 where
     myUnFoldr :: (b -> Maybe (a, b)) -> b -> [a]
     myUnFoldr f b = case f b of Nothing      -> []
                                 Just (x, b') -> x : myUnFoldr f b'
-    
+        
     data Ingredients = Oil Int
                     | Chocolate Int
                     | Vanilla Int
@@ -159,6 +159,12 @@ module Pr01_2 where
     vanillaFailTemp = prepareVanillaCake (Vanilla 80) (Cream 400) (Egg 12) (Flour 550) (Sugar 350) (BakingPowder 15) (Bake 210)
     berrySuccess = prepareBerryCake (Berry 250) (Cream 350) (Egg 9) (Flour 600) (Sugar 320) (BakingPowder 12) (Bake 215)
     berryFailFlour = prepareBerryCake (Berry 250) (Cream 350) (Egg 9) (Flour 300) (Sugar 320) (BakingPowder 12) (Bake 215)
+
+    f :: (a -> b) -> (c -> d) -> [Either a c] -> [Either b d] 
+    f g h [] = []
+    f g h (Left x : xs) = Left(g x) : f g h xs
+    f g h (Right x : xs) = Right(h x) : f g h xs 
+
  
     -- Функции, которые описывают процесс приготовления  частей торта
  {-   makeCakeMix :: Ingredients -> Ingredients -> FillingMix
