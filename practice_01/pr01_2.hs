@@ -161,10 +161,16 @@ module Pr01_2 where
     berryFailFlour = prepareBerryCake (Berry 250) (Cream 350) (Egg 9) (Flour 300) (Sugar 320) (BakingPowder 12) (Bake 215)
 
     f :: (a -> b) -> (c -> d) -> [Either a c] -> [Either b d] 
-    f g h [] = []
+    f _ _ [] = []
     f g h (Left x : xs) = Left(g x) : f g h xs
-    f g h (Right x : xs) = Right(h x) : f g h xs 
+    f g h (Right x : xs) = Right(h x) : f g h xs
 
+    f' :: Maybe (a -> b -> c) -> [Maybe (a, b)] -> [Maybe c]
+    -- если функции нет то забиваем nothing того же размера
+    f' _ [] = []
+    f' Nothing (_ : xs) = Nothing : f' Nothing xs
+    f' (Just f) (Nothing : xs) = Nothing : f' (Just f) xs
+    f' (Just f) (Just (x, y) : xs) = Just (f x y) : f' (Just f) xs
  
     -- Функции, которые описывают процесс приготовления  частей торта
  {-   makeCakeMix :: Ingredients -> Ingredients -> FillingMix
