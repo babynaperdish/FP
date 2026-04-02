@@ -3,6 +3,7 @@
 module MyTypes.MyTree where
 
 import qualified Data.Foldable as FU
+import Data.Monoid as M
 
 data MyTree a = Leaf a 
             | Node a (MyTree a) (MyTree a)
@@ -29,8 +30,10 @@ instance Applicative MyTree where
     (Node f fLeft fRight) <*> (Node x left right) = Node (f x) (fLeft <*> left) (fRight <*> right)
 
 {-
->> ghci> foldl (-) 0 (Node 5 (Node 3 (Leaf 1) (Leaf 4)) (Leaf 6))
->> -19
+- fold, foldMap, foldr -- Foldable
+
+>> ghci> FU.fold (fmap M.Sum (Node 5 (Node 3 (Leaf 1) (Leaf 4)) (Leaf 6)))
+>> Sum {getSum = 19}
 
 >> ghci> FU.foldMap id (Node "5" (Node "3" (Leaf "1") (Leaf "4")) (Leaf "6"))
 >> "53146"
@@ -38,11 +41,15 @@ instance Applicative MyTree where
 >> ghci> foldr (-) 0 (Node 5 (Node 3 (Leaf 1) (Leaf 4)) (Leaf 6))
 >> 5
 
+- fmap, (<$) -- Functor
+
 >> ghci> fmap (*2) (Node 5 (Node 3 (Leaf 1) (Leaf 4)) (Leaf 6))
 >> Node 10 (Node 6 (Leaf 2) (Leaf 8)) (Leaf 12)
 
 >> ghci> (<$) (2) (Node 5 (Node 3 (Leaf 1) (Leaf 4)) (Leaf 6)) 
 >> Node 2 (Node 2 (Leaf 2) (Leaf 2)) (Leaf 2)
+
+- pure, (<*>), liftA2, (*>), (<*) -- Applicative
 
 >> ghci> pure 2 :: MyTree Int
 >> Node 2 (Leaf 2) (Leaf 2)
