@@ -26,6 +26,8 @@ source-repository head
 library
   exposed-modules:
       MyTypes.MyTree
+      MyTypes.MyMaybe
+      MyTypes.MyEither
   other-modules:
       Paths_MyParser
   autogen-modules:

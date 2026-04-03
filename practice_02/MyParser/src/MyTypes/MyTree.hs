@@ -32,6 +32,8 @@ instance Applicative MyTree where
 {-
 - fold, foldMap, foldr -- Foldable
 
+>> import qualified Data.Foldable as FU
+>> import Data.Monoid as M
 >> ghci> FU.fold (fmap M.Sum (Node 5 (Node 3 (Leaf 1) (Leaf 4)) (Leaf 6)))
 >> Sum {getSum = 19}
 

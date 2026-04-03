@@ -30,6 +30,8 @@ library:
   source-dirs: src
   exposed-modules:
     - MyTypes.MyTree
+    - MyTypes.MyMaybe
+    - MyTypes.MyEither
   dependencies:
     - base >= 4.7 && < 5
 

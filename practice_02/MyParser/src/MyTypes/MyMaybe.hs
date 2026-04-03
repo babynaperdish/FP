@@ -47,6 +47,7 @@ instance Semigroup a => M.Monoid (MyMaybe a) where
 {-
 - fold, foldMap, foldr -- Foldable
 
+>> import qualified Data.Foldable as FU
 >> let strings = [MyJust "Hello ", MyJust "World", MyNothing]
 >> ghci> FU.fold strings
 >> MyJust "Hello World"
@@ -63,6 +64,8 @@ instance Semigroup a => M.Monoid (MyMaybe a) where
 >> ghci> (<>) (MyJust "1") (MyNothing)
 >> MyJust "1"
 
+>> import qualified Data.Semigroup as S
+>> import qualified Data.List.NonEmpty as NE
 >> ghci> S.sconcat $ (MyJust "AB") NE.:| [MyJust "CDE", MyJust "FG"]
 >> MyJust "ABCDEFG"
 
