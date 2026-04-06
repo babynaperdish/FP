@@ -32,9 +32,14 @@ library:
     - MyTypes.MyTree
     - MyTypes.MyMaybe
     - MyTypes.MyEither
+    - MyParsers.MyMaybeParser
+    - MyParsers.MyParsecParser
+    - MyParsers.MyAttoparsecParser
   dependencies:
     - base >= 4.7 && < 5
-
+    - parsec > 3.1
+    - attoparsec >= 0.14
+    - text >= 1.2   
 executables:
   MyParser-exe:
     main:                Main.hs

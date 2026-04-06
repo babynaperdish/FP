@@ -28,6 +28,9 @@ library
       MyTypes.MyTree
       MyTypes.MyMaybe
       MyTypes.MyEither
+      MyParsers.MyMaybeParser
+      MyParsers.MyParsecParser
+      MyParsers.MyAttoparsecParser
   other-modules:
       Paths_MyParser
   autogen-modules:
@@ -36,7 +39,10 @@ library
       src
   ghc-options: -Wall -Wcompat -Widentities -Wincomplete-record-updates -Wincomplete-uni-patterns -Wmissing-export-lists -Wmissing-home-modules -Wpartial-fields -Wredundant-constraints
   build-depends:
-      base >=4.7 && <5
+      attoparsec >=0.14
+    , base >=4.7 && <5
+    , parsec >3.1
+    , text >=1.2
   default-language: Haskell2010
 
 executable MyParser-exe
