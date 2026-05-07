@@ -6,7 +6,6 @@ import qualified Control.Monad.RWS as RWS
 main :: IO ()
 main = do
     let initialState = MazeState {
-            currentRoom = "start",
             visitedRooms = [],
             path = []
         }
