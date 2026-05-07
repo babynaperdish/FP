@@ -4,7 +4,7 @@ module Maze (
     Maze,
     findPath,
     exampleMaze,
-    RWS.runRWS  -- экспортируем runRWS
+    RWS.runRWS
 ) where
 
 import qualified Control.Monad.RWS as RWS
@@ -26,7 +26,6 @@ instance Monoid MazeLog where
     mappend = (<>)
 
 data MazeState = MazeState {
-    currentRoom :: String,
     visitedRooms :: [String],
     path :: [String]
 } deriving (Show)
@@ -48,12 +47,11 @@ findConnections name =
 makeVisited :: String -> MazeRWS ()
 makeVisited room =
     RWS.get >>= \s ->
-    RWS.put (s { currentRoom = room,
-             visitedRooms = room : visitedRooms s,
+    RWS.put (s {visitedRooms = room : visitedRooms s,
              path = path s ++ [room] })
 
 getCurrentRoom :: MazeRWS String
-getCurrentRoom = fmap currentRoom RWS.get
+getCurrentRoom = RWS.gets (last . path)
 
 getVisitedRooms :: MazeRWS [String]
 getVisitedRooms = fmap visitedRooms RWS.get
