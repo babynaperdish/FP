@@ -6,22 +6,21 @@
 
 module MyStateT where
 
-import Control.Monad (ap)
-import Control.Monad.Trans.Class (MonadTrans(..))
+import Control.Monad (ap, liftM)
+import Control.Monad.Trans (MonadTrans(..))
 import Control.Monad.IO.Class (MonadIO(..))
 
 newtype MyStateT s m a = MyStateT { runMyStateT :: s -> m (a, s) }
 
 instance Functor m => Functor (MyStateT s m) where
     fmap :: (a -> b) -> MyStateT s m a -> MyStateT s m b
-    fmap f = MyStateT . fmap update . runMyStateT
-        where update (a, s) = (f a, s)
+    fmap f (MyStateT m) = MyStateT $ \s -> fmap (\(a, s') -> (f a, s')) (m s)
 
-instance Applicative m => Applicative (MyStateT s m) where
+instance (Applicative m, Monad m) => Applicative (MyStateT s m) where
     pure :: a -> MyStateT s m a
     pure x = MyStateT $ \s -> pure (x, s)
     
-    (<*>) :: MyStateT s m (a -> b) -> MyStateT s m a -> MyStateT s m b
+    (<*>) :: MyStateT s m (a -> b) -> MyStateT s m a -> MyStateT s m b    
     f <*> v = MyStateT $ \s -> do
         (g, s') <- runMyStateT f s
         (x, s'') <- runMyStateT v s'
