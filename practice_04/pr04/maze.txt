@@ -1,0 +1,9 @@
+[ Room {roomName = "start", connections =  ["room2", "room1"]}
+, Room {roomName = "room1", connections =  ["start", "room3", "room4"]}
+, Room {roomName = "room2", connections =  ["start", "room4"]}
+, Room {roomName = "room3", connections =  ["room1", "room5"]}
+, Room {roomName = "room4", connections =  ["room2"]}
+, Room {roomName = "room5", connections =  ["room3", "room6", "finish"]}
+, Room {roomName = "room6", connections =  ["room5"]}
+, Room {roomName = "finish", connections = ["room5"]}
+]
